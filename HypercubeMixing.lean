@@ -6,14 +6,6 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-!
-# Coupling the lazy hypercube walk
-
-We represent laws by their expectations on real-valued tests. A transition
-is an averaging operator, and its marginal identities are identities on
-tests pulled back along the coordinate projections.
--/
-
 open scoped BigOperators
 
 namespace HypercubeMixing
@@ -197,11 +189,9 @@ def eventTest {α : Type*} [DecidableEq α] (A : Finset α) (x : α) : ℝ :=
 def offDiagonal {α : Type*} [DecidableEq α] (p : α × α) : ℝ :=
   if p.1 = p.2 then 0 else 1
 
-/-- A finite law takes an event test to its probability. -/
 def totalVariation {α : Type*} [DecidableEq α] (μ ν : (α → ℝ) → ℝ) : ℝ :=
   sSup (Set.range fun A : Finset α => |μ (eventTest A) - ν (eventTest A)|)
 
-/-- The coupling inequality in the expectation representation. -/
 theorem totalVariation_le_coupling {α : Type*} [DecidableEq α]
     (μ ν : (α → ℝ) → ℝ) (joint : (α × α → ℝ) → ℝ)
     (fst : ∀ f, joint (fun p => f p.1) = μ f)
@@ -253,12 +243,10 @@ theorem shared_offDiagonal_bound (t : ℕ) (p : Cube (n + 1) × Cube (n + 1)) :
       simpa only [mul_one] using mul_le_mul_of_nonneg_left hj hr
     _ = _ := by simp [nsmul_eq_mul]
 
-/-- Start the first walk at x and the second walk at a uniform vertex. -/
 def jointLaw (x : Cube (n + 1)) (t : ℕ)
     (f : Cube (n + 1) × Cube (n + 1) → ℝ) : ℝ :=
   average fun y => evolve sharedStep t f (x, y)
 
-/-- Levin–Peres's shared-coordinate coupling yields the finite-time mixing bound. -/
 theorem hypercube_mixing_bound (x : Cube (n + 1)) (t : ℕ) :
     totalVariation (fun f => evolve singleStep t f x) average ≤
       (n + 1 : ℝ) * (1 - 1 / (n + 1 : ℝ)) ^ t := by

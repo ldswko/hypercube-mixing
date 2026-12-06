@@ -1,8 +1,6 @@
 # Coupling the Lazy Random Walk on the Hypercube
 
-CS1715 Final Project · Lloyd Sangwoo Ko
-
-This project formalizes a total variation bound for the lazy random walk on the hypercube in Lean 4. The main theorem, `HypercubeMixing.hypercube_mixing_bound`, proves that for every dimension $d \ge 1$, every starting vertex $x$, and every time $t \ge 0$,
+We formalize a total variation bound for the lazy random walk on the hypercube in Lean 4. The main theorem, `HypercubeMixing.hypercube_mixing_bound`, proves that for every dimension $d \ge 1$, every starting vertex $x$, and every time $t \ge 0$,
 
 $$
 \left\|P^t(x,\cdot)-\pi\right\|_{\mathrm{TV}}

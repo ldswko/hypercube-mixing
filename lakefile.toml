@@ -1,0 +1,11 @@
+name = "cs1715final"
+version = "0.1.0"
+defaultTargets = ["HypercubeMixing"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.0"
+
+[[lean_lib]]
+name = "HypercubeMixing"
